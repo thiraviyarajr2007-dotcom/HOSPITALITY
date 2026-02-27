@@ -1,0 +1,39 @@
+# Hospital Management System - Backend Requirements
+# Python 3.10+
+
+# Django Framework
+Django==4.2.8
+djangorestframework==3.14.0
+
+# Database
+psycopg2-binary==2.9.9  # PostgreSQL adapter
+# or use: django-mysql==4.12.0 for MySQL
+
+# Authentication & Security
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.3.1
+python-decouple==3.8
+
+# SMS & Notifications
+twilio==8.10.3  # For SMS
+celery==5.3.4  # For async tasks
+redis==5.0.1  # Message broker for Celery
+
+# Image handling
+Pillow==10.1.0
+
+# API Documentation
+drf-yasg==1.21.7  # Swagger/OpenAPI docs
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Development
+django-extensions==3.2.3
+ipython==8.18.1
+
+# Testing
+pytest==7.4.3
+pytest-django==4.7.0
+factory-boy==3.3.0

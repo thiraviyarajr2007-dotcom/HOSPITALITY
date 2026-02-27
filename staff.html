@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMS - Staff Dashboard</title>
+    <meta name="description"
+        content="Hospital staff dashboard for doctors, nurses, and reception to manage patient care and treatments">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>HMS Staff</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="patients-list">
+                <i class="fas fa-users"></i>
+                <span>My Patients</span>
+            </a>
+            <a href="#" class="nav-item" data-section="patient-details">
+                <i class="fas fa-user-injured"></i>
+                <span>Patient Details</span>
+            </a>
+            <a href="#" class="nav-item" data-section="treatments">
+                <i class="fas fa-notes-medical"></i>
+                <span>Treatments</span>
+            </a>
+            <a href="#" class="nav-item" data-section="prescriptions">
+                <i class="fas fa-pills"></i>
+                <span>Prescriptions</span>
+            </a>
+            <a href="#" class="nav-item" data-section="appointments">
+                <i class="fas fa-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+            <a href="#" class="nav-item" data-section="vitals">
+                <i class="fas fa-heartbeat"></i>
+                <span>Vitals Monitoring</span>
+            </a>
+            <a href="#" class="nav-item" data-section="medicine-log">
+                <i class="fas fa-clipboard-check"></i>
+                <span>Medicine Log</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="staffName">Dr. Sarah Johnson</h4>
+                    <p id="staffRole">Cardiologist</p>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">My Patients</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search patients...">
+                </div>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+        </header>
+
+        <!-- Patients List Section -->
+        <section class="content-section active" id="patients-list">
+            <div class="stats-grid">
+                <div class="stat-card gradient-blue">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalMyPatients">28</h3>
+                        <p>Total Patients</p>
+                    </div>
+                </div>
+                <div class="stat-card gradient-green">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activePatients">12</h3>
+                        <p>Active Today</p>
+                    </div>
+                </div>
+                <div class="stat-card gradient-orange">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="todayAppointments">8</h3>
+                        <p>Appointments</p>
+                    </div>
+                </div>
+                <div class="stat-card gradient-purple">
+                    <div class="stat-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="criticalPatients">2</h3>
+                        <p>Critical Cases</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="patients-cards-grid">
+                <!-- Patient cards will be dynamically added -->
+            </div>
+        </section>
+
+        <!-- Patient Details Section -->
+        <section class="content-section" id="patient-details">
+            <div class="patient-detail-container">
+                <div class="patient-header-card">
+                    <div class="patient-header-left">
+                        <div class="patient-avatar-large">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="patient-header-info">
+                            <h2 id="detailPatientName">John Doe</h2>
+                            <p><strong>ID:</strong> PAT001 | <strong>Age:</strong> 45 | <strong>Gender:</strong> Male
+                            </p>
+                            <p><strong>Blood Group:</strong> O+ | <strong>Contact:</strong> +1 234 567 8900</p>
+                        </div>
+                    </div>
+                    <div class="patient-header-right">
+                        <span class="badge-status active">Active</span>
+                        <p class="admission-date"><i class="fas fa-calendar"></i> Admitted: Dec 10, 2024</p>
+                    </div>
+                </div>
+
+                <div class="patient-detail-grid">
+                    <!-- Current Vitals -->
+                    <div class="detail-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-heartbeat"></i> Current Vitals</h3>
+                            <button class="btn-secondary small" onclick="showUpdateVitalsModal()">
+                                <i class="fas fa-edit"></i> Update
+                            </button>
+                        </div>
+                        <div class="vitals-grid">
+                            <div class="vital-item">
+                                <div class="vital-icon bp">
+                                    <i class="fas fa-tint"></i>
+                                </div>
+                                <div class="vital-info">
+                                    <span class="vital-label">Blood Pressure</span>
+                                    <strong class="vital-value">120/80 mmHg</strong>
+                                    <span class="vital-status normal">Normal</span>
+                                </div>
+                            </div>
+                            <div class="vital-item">
+                                <div class="vital-icon sugar">
+                                    <i class="fas fa-vial"></i>
+                                </div>
+                                <div class="vital-info">
+                                    <span class="vital-label">Blood Sugar</span>
+                                    <strong class="vital-value">98 mg/dL</strong>
+                                    <span class="vital-status normal">Normal</span>
+                                </div>
+                            </div>
+                            <div class="vital-item">
+                                <div class="vital-icon heart">
+                                    <i class="fas fa-heartbeat"></i>
+                                </div>
+                                <div class="vital-info">
+                                    <span class="vital-label">Heart Rate</span>
+                                    <strong class="vital-value">72 bpm</strong>
+                                    <span class="vital-status normal">Normal</span>
+                                </div>
+                            </div>
+                            <div class="vital-item">
+                                <div class="vital-icon temp">
+                                    <i class="fas fa-thermometer-half"></i>
+                                </div>
+                                <div class="vital-info">
+                                    <span class="vital-label">Temperature</span>
+                                    <strong class="vital-value">98.6°F</strong>
+                                    <span class="vital-status normal">Normal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Treatment Progress -->
+                    <div class="detail-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-notes-medical"></i> Treatment Progress</h3>
+                            <button class="btn-secondary small" onclick="showUpdateTreatmentModal()">
+                                <i class="fas fa-plus"></i> Update Status
+                            </button>
+                        </div>
+                        <div class="treatment-timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Initial Consultation</h4>
+                                    <p>Patient examined. Diagnosis: Mild Hypertension</p>
+                                    <span class="timeline-time">Dec 10, 10:30 AM</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Lab Tests Ordered</h4>
+                                    <p>Blood work, ECG scheduled</p>
+                                    <span class="timeline-time">Dec 10, 11:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item active">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4>Medication Started</h4>
+                                    <p>Ongoing - Monitor for 7 days</p>
+                                    <span class="timeline-time">In Progress</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical History -->
+                <div class="detail-card full-width">
+                    <div class="card-header">
+                        <h3><i class="fas fa-history"></i> Medical History</h3>
+                    </div>
+                    <div class="medical-history-content">
+                        <div class="history-section">
+                            <h4>Allergies</h4>
+                            <div class="tags-container">
+                                <span class="tag danger">Penicillin</span>
+                                <span class="tag danger">Peanuts</span>
+                            </div>
+                        </div>
+                        <div class="history-section">
+                            <h4>Previous Conditions</h4>
+                            <ul class="history-list">
+                                <li>Seasonal Allergies (2020)</li>
+                                <li>Minor Surgery - Appendectomy (2018)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Treatments Section -->
+        <section class="content-section" id="treatments">
+            <div class="section-header">
+                <h2>Treatment Management</h2>
+                <button class="btn-primary" onclick="showAddTreatmentModal()">
+                    <i class="fas fa-plus"></i> Add Treatment
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Diagnosis</th>
+                            <th>Treatment Plan</th>
+                            <th>Start Date</th>
+                            <th>Status</th>
+                            <th>Progress</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="treatmentsTableBody">
+                        <tr>
+                            <td><strong>John Doe (PAT001)</strong></td>
+                            <td>Mild Hypertension</td>
+                            <td>Medication + Lifestyle changes</td>
+                            <td>Dec 10, 2024</td>
+                            <td><span class="badge-status active">Ongoing</span></td>
+                            <td>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                                <span class="progress-text">60%</span>
+                            </td>
+                            <td>
+                                <button class="btn-icon" title="Edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-icon" title="View"><i class="fas fa-eye"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Prescriptions Section -->
+        <section class="content-section" id="prescriptions">
+            <div class="section-header">
+                <h2>Prescriptions</h2>
+                <button class="btn-primary" onclick="showPrescribeModal()">
+                    <i class="fas fa-prescription"></i> New Prescription
+                </button>
+            </div>
+
+            <div class="prescription-grid">
+                <!-- Prescription cards will be added -->
+            </div>
+        </section>
+
+        <!-- Appointments Section -->
+        <section class="content-section" id="appointments">
+            <div class="section-header">
+                <h2>Appointments & Checkups</h2>
+                <button class="btn-primary" onclick="showScheduleModal()">
+                    <i class="fas fa-calendar-plus"></i> Schedule Checkup
+                </button>
+            </div>
+
+            <div class="appointments-container">
+                <div class="today-appointments">
+                    <h3>Today's Schedule</h3>
+                    <div class="appointment-list" id="todayAppointmentsList">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+
+                <div class="calendar-widget">
+                    <h3>Upcoming Appointments</h3>
+                    <div class="mini-calendar">
+                        <!-- Calendar will be rendered here -->
+                        <p style="text-align: center; color: var(--text-muted); padding: 2rem;">Calendar widget</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vitals Monitoring Section -->
+        <section class="content-section" id="vitals">
+            <div class="section-header">
+                <h2>Vitals Monitoring</h2>
+                <button class="btn-primary" onclick="showUpdateVitalsModal()">
+                    <i class="fas fa-plus-circle"></i> Record Vitals
+                </button>
+            </div>
+
+            <div class="vitals-monitoring-grid">
+                <!-- Patient vitals cards -->
+            </div>
+        </section>
+
+        <!-- Medicine Log Section -->
+        <section class="content-section" id="medicine-log">
+            <div class="section-header">
+                <h2>Medicine Administration Log</h2>
+            </div>
+
+            <div class="medicine-log-container">
+                <div class="filters-bar">
+                    <input type="text" class="filter-input" placeholder="Search patient or medicine...">
+                    <select class="filter-select">
+                        <option>All Status</option>
+                        <option>Pending</option>
+                        <option>Administered</option>
+                        <option>Missed</option>
+                    </select>
+                    <input type="date" class="filter-select">
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Patient</th>
+                                <th>Medicine</th>
+                                <th>Dosage</th>
+                                <th>Route</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="medicineLogTableBody">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Update Vitals Modal -->
+    <div class="modal" id="updateVitalsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Patient Vitals</h2>
+                <button class="modal-close" onclick="closeModal('updateVitalsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" onsubmit="handleUpdateVitals(event)">
+                <div class="form-group">
+                    <label>Select Patient</label>
+                    <select required>
+                        <option value="">Choose patient...</option>
+                        <option>John Doe (PAT001)</option>
+                        <option>Jane Smith (PAT002)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Blood Pressure (mmHg)</label>
+                        <input type="text" placeholder="120/80" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Sugar (mg/dL)</label>
+                        <input type="number" placeholder="98" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Heart Rate (bpm)</label>
+                        <input type="number" placeholder="72" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Temperature (°F)</label>
+                        <input type="number" step="0.1" placeholder="98.6" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Oxygen Level (%)</label>
+                        <input type="number" placeholder="98">
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" placeholder="70">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea rows="3" placeholder="Additional observations..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary"
+                        onclick="closeModal('updateVitalsModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Vitals</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Prescribe Medicine Modal -->
+    <div class="modal" id="prescribeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Prescribe Medicine</h2>
+                <button class="modal-close" onclick="closeModal('prescribeModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" onsubmit="handlePrescribe(event)">
+                <div class="form-group">
+                    <label>Patient *</label>
+                    <select required>
+                        <option value="">Select patient...</option>
+                        <option>John Doe (PAT001)</option>
+                        <option>Jane Smith (PAT002)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Medicine Name *</label>
+                        <input type="text" placeholder="e.g., Amoxicillin" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dosage *</label>
+                        <input type="text" placeholder="e.g., 500mg" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Frequency *</label>
+                        <select required>
+                            <option value="">Select...</option>
+                            <option>Once daily</option>
+                            <option>Twice daily</option>
+                            <option>Three times daily</option>
+                            <option>Every 4 hours</option>
+                            <option>Every 6 hours</option>
+                            <option>As needed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (days) *</label>
+                        <input type="number" placeholder="7" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Route of Administration</label>
+                    <select>
+                        <option>Oral</option>
+                        <option>Intravenous (IV)</option>
+                        <option>Intramuscular (IM)</option>
+                        <option>Subcutaneous</option>
+                        <option>Topical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Instructions</label>
+                    <textarea rows="3" placeholder="Special instructions for the patient..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('prescribeModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Prescription</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="staff.js"></script>
+</body>
+
+</html>

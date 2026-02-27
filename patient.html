@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Health Portal</title>
+    <meta name="description"
+        content="Patient dashboard for medication reminders, prescriptions, and appointment tracking">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="patient-body">
+    <!-- Patient Header -->
+    <header class="patient-header">
+        <div class="patient-header-content">
+            <div class="patient-header-left">
+                <div class="patient-avatar-header">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="patient-info-header">
+                    <h1 id="patientNameDisplay">Welcome, Patient</h1>
+                    <p id="patientMobileDisplay">+91 98765 43210</p>
+                </div>
+            </div>
+            <button class="patient-logout-btn" onclick="handlePatientLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="patient-main">
+        <!-- Medication Reminder Section - PRIMARY FEATURE -->
+        <section class="patient-section reminder-section">
+            <div class="section-header-patient">
+                <h2><i class="fas fa-pills"></i> Medicine Reminders</h2>
+                <button class="btn-patient-secondary" onclick="toggleReminderSound()">
+                    <i class="fas fa-bell" id="soundIcon"></i>
+                    <span id="soundText">Sound: ON</span>
+                </button>
+            </div>
+
+            <!-- Current Medicine Alert -->
+            <div class="medicine-alert-card" id="currentMedicineAlert">
+                <div class="alert-icon-large">
+                    <i class="fas fa-pills"></i>
+                </div>
+                <div class="alert-content">
+                    <h3>Time for Your Medicine!</h3>
+                    <p id="currentMedicineName">Lisinopril 10mg</p>
+                    <p class="alert-time">Take now at <strong id="currentMedicineTime">9:00 AM</strong></p>
+                    <p class="alert-instruction">Take with water after food</p>
+                </div>
+                <button class="btn-take-medicine" onclick="markMedicineTaken()">
+                    <i class="fas fa-check-circle"></i>
+                    <span>I Took It</span>
+                </button>
+            </div>
+
+            <!-- Today's Medicine Schedule -->
+            <div class="medicine-schedule-card">
+                <h3 class="schedule-title">Today's Schedule</h3>
+                <div class="medicine-timeline" id="medicineTimeline">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="patient-section">
+            <h2 class="section-title-patient">Quick Actions</h2>
+            <div class="quick-actions-grid">
+                <button class="quick-action-card" onclick="showSection('prescriptions')">
+                    <div class="action-icon prescription-icon">
+                        <i class="fas fa-prescription"></i>
+                    </div>
+                    <h3>My Prescriptions</h3>
+                    <p>View all medicines</p>
+                </button>
+
+                <button class="quick-action-card" onclick="showSection('appointments')">
+                    <div class="action-icon appointment-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Appointments</h3>
+                    <p>Upcoming visits</p>
+                </button>
+
+                <button class="quick-action-card" onclick="showSection('history')">
+                    <div class="action-icon history-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Treatment History</h3>
+                    <p>Past treatments</p>
+                </button>
+
+                <button class="quick-action-card" onclick="showSection('notifications')">
+                    <div class="action-icon notification-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Notifications</h3>
+                    <p>Messages & alerts</p>
+                    <span class="notification-badge">3</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Upcoming Appointments -->
+        <section class="patient-section" id="appointments-section" style="display: none;">
+            <div class="section-header-patient">
+                <h2><i class="fas fa-calendar-check"></i> Upcoming Appointments</h2>
+                <button class="btn-patient-secondary" onclick="hideSection()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+
+            <div class="appointments-list" id="appointmentsList">
+                <!-- Dynamic content -->
+            </div>
+        </section>
+
+        <!-- Prescriptions -->
+        <section class="patient-section" id="prescriptions-section" style="display: none;">
+            <div class="section-header-patient">
+                <h2><i class="fas fa-prescription"></i> My Prescriptions</h2>
+                <button class="btn-patient-secondary" onclick="hideSection()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+
+            <div class="prescriptions-grid-patient" id="prescriptionsList">
+                <!-- Dynamic content -->
+            </div>
+        </section>
+
+        <!-- Treatment History -->
+        <section class="patient-section" id="history-section" style="display: none;">
+            <div class="section-header-patient">
+                <h2><i class="fas fa-history"></i> Treatment History</h2>
+                <button class="btn-patient-secondary" onclick="hideSection()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+
+            <div class="history-timeline" id="historyTimeline">
+                <!-- Dynamic content -->
+            </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="patient-section" id="notifications-section" style="display: none;">
+            <div class="section-header-patient">
+                <h2><i class="fas fa-bell"></i> Notifications</h2>
+                <button class="btn-patient-secondary" onclick="hideSection()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+
+            <div class="notifications-list" id="notificationsList">
+                <!-- Dynamic content -->
+            </div>
+        </section>
+
+        <!-- Emergency Contact -->
+        <section class="patient-section emergency-section">
+            <div class="emergency-card">
+                <div class="emergency-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="emergency-content">
+                    <h3>Need Help?</h3>
+                    <p>Contact your doctor or hospital</p>
+                </div>
+                <a href="tel:1800-123-4567" class="btn-emergency">
+                    <i class="fas fa-phone"></i> Call Now
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Medicine Taken Success Modal -->
+    <div class="patient-modal" id="successModal">
+        <div class="patient-modal-content success-modal">
+            <div class="success-icon-large">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Great Job!</h2>
+            <p>You've taken your medicine on time</p>
+            <button class="btn-patient-primary" onclick="closeSuccessModal()">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- SMS/WhatsApp Notification Indicator -->
+    <div class="notification-toast" id="notificationToast">
+        <div class="toast-icon">
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <div class="toast-content">
+            <h4>Reminder Sent</h4>
+            <p>WhatsApp notification sent to your mobile</p>
+        </div>
+    </div>
+
+    <script src="patient.js"></script>
+</body>
+
+</html>
